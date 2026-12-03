@@ -2,6 +2,8 @@
 
 DS5002 Data Science Tools & Techniques.
 
+Teacher: Sir Waqas Arif 
+
 Group: 26K-8025 Muddassir Ali Rana , 26K-8015 Shan, 26K-8027 Arman Shakil.
 
 A bank officer should know whether a customer is Low, Medium, or High risk before offering a credit card, personal loan, car finance, home finance, or term deposit. Real Pakistani customer records are not public, so this project builds a synthetic book, cleans it, engineers one row per customer, and trains two classifiers. A staff screen then loads the saved model and turns a customer’s details into a risk group, the reasons behind it, and a product offer.
