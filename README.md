@@ -437,3 +437,29 @@ models/
 ## 7. Tools
 
 Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, imbalanced-learn (SMOTE and its pipeline), joblib, Jupyter, Streamlit, and Altair for the charts on the screen. Package floors are in `requirements.txt`.
+
+## References
+
+### Data sources
+
+1. State Bank of Pakistan. *Statistics on Scheduled Banks, MFBs and DFIs in Pakistan*, June 2026, Chapter 6, Table 6.1 (Personal deposits by province). Used for the province shares of the synthetic customers. https://www.sbp.org.pk
+2. State Bank of Pakistan. *Prudential Regulations for Consumer Financing*. Used for the 50% line in the offer rule: monthly installments should not be more than about half of the borrower's income. https://www.sbp.org.pk
+
+The customer and transaction data in this repository is synthetic. It was generated in `notebooks/DS5002_Project.ipynb` (Part 1) and contains no real customer information.
+
+### Methods
+
+3. Chawla, N. V., Bowyer, K. W., Hall, L. O., and Kegelmeyer, W. P. (2002). SMOTE: Synthetic Minority Over-sampling Technique. *Journal of Artificial Intelligence Research*, 16, 321–357. https://doi.org/10.1613/jair.953
+4. Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830. Used for Logistic Regression, Random Forest, GridSearchCV, StratifiedKFold, the preprocessing steps and the metrics.
+5. Lemaître, G., Nogueira, F., and Aridas, C. K. (2017). Imbalanced-learn: A Python Toolbox to Tackle the Curse of Imbalanced Datasets in Machine Learning. *Journal of Machine Learning Research*, 18(17), 1–5. Used for SMOTE and the imbalanced-learn `Pipeline`.
+6. DS5002 Data Science Tools & Techniques lecture notebooks, Sir Waqas Arif, Fall 2026.
+
+### Tools and libraries
+
+7. Harris, C. R. et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362.
+8. McKinney, W. (2010). Data Structures for Statistical Computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61. (pandas)
+9. Hunter, J. D. (2007). Matplotlib: A 2D Graphics Environment. *Computing in Science & Engineering*, 9(3), 90–95.
+10. Waskom, M. L. (2021). seaborn: statistical data visualization. *Journal of Open Source Software*, 6(60), 3021.
+11. Streamlit, used for the staff screen. https://streamlit.io
+12. VanderPlas, J. et al. (2018). Altair: Interactive Statistical Visualizations for Python. *Journal of Open Source Software*, 3(32), 1057. Used for the charts on the staff screen.
+13. joblib, used to save and load the final pipeline. https://joblib.readthedocs.io
