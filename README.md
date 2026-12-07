@@ -438,7 +438,7 @@ models/
 
 Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, imbalanced-learn (SMOTE and its pipeline), joblib, Jupyter, Streamlit, and Altair for the charts on the screen. Package floors are in `requirements.txt`.
 
-## References
+## 8. References
 
 ### Data sources
 
