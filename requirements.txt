@@ -4,10 +4,11 @@ numpy>=1.26
 pandas>=2.2
 matplotlib>=3.8
 seaborn>=0.13
-scikit-learn>=1.5
-imbalanced-learn>=0.12
+# Match the saved pipeline and use the imbalanced-learn release compatible with scikit-learn 1.9.
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
 joblib>=1.4
-streamlit>=1.57
+streamlit>=1.68
 plotly>=6.0
 ipython>=8.12
 ipykernel>=6.29
