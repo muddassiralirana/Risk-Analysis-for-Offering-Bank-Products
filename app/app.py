@@ -271,6 +271,7 @@ def load_into_form(level):
 
 def reset_assessment():
     st.session_state.update(DEFAULTS)
+    st.session_state["profile_tab"] = "Personal"
     st.session_state["result"] = None
     st.session_state["assessed_values"] = None
     st.session_state["form_error"] = None
@@ -287,9 +288,18 @@ def show_summary(values):
         last.metric("Installments / income", f"{installments / income:.0%}" if income > 0 else "—")
 
 
+def next_profile_tab(tab):
+    st.button(
+        "Next", key=f"next-to-{tab.lower()}", type="primary", icon=":material/arrow_forward:",
+        width="stretch", on_click=st.session_state.__setitem__, args=("profile_tab", tab),
+    )
+
+
 def show_profile():
     st.subheader("Customer profile", anchor=False)
-    personal, financial, payments, existing = st.tabs(["Personal", "Financial", "Payments", "Products"])
+    personal, financial, payments, existing = st.tabs(
+        ["Personal", "Financial", "Payments", "Products"], key="profile_tab", on_change="rerun",
+    )
     with personal:
         left, right = st.columns(2)
         left.slider("Age", min_value=18, max_value=80, step=1, key="age", help="Completed years.")
@@ -323,6 +333,7 @@ def show_profile():
             key="tax_status",
             help="Filer means they submit an income-tax return. It is not the same as simply having an account.",
         )
+        next_profile_tab("Financial")
 
     with financial:
         left, right = st.columns(2)
@@ -380,6 +391,7 @@ def show_profile():
             f"Usual balance {rupees(st.session_state['avg_balance'])} · "
             f"Lowest {rupees(st.session_state['min_balance'])}"
         )
+        next_profile_tab("Payments")
 
     with payments:
         left, right = st.columns(2)
@@ -436,6 +448,7 @@ def show_profile():
             help="Left is cash, ATM or the branch counter. Right is the mobile app or a card machine in a shop. Salary landing in the account is not counted here.",
         )
         st.caption(payment_caption(float(st.session_state["digital_share"])))
+        next_profile_tab("Products")
 
     with existing:
         st.caption("Tick only what is still active. A closed loan does not count.")
@@ -446,10 +459,10 @@ def show_profile():
         products[1].checkbox("Home finance", key="has_home_finance")
         products[0].checkbox("Term deposit", key="has_term_deposit")
 
-    st.button(
-        "Run assessment", type="primary", icon=":material/arrow_forward:",
-        width="stretch", on_click=run_assessment,
-    )
+        st.button(
+            "Run assessment", type="primary", icon=":material/arrow_forward:",
+            width="stretch", on_click=run_assessment,
+        )
 
 
 init_state()
